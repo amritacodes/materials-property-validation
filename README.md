@@ -61,19 +61,28 @@ phase 1.1 replaces it with data generated in code).
 ![Cu EOS](results/cu_eos.png)
 
 ### Phase 1.1: EOS for Cu, Al, Ni
-TODO
+Planned: generate E-V data in code with ASE + EMT (replaces the hard-coded
+table above), fit Birch-Murnaghan, compare a0 and B0 with experiment.
+Output: `src/eos_metals.py`, table, plots.
 
 ### Phase 1.2: Structures (Si, MgO)
-TODO
+Planned: build Si (diamond) and MgO (rock-salt) with pymatgen; space-group
+and neighbour analysis; write solver-ready input files.
+Output: `src/structures.py`, CIF files in `structures/`.
 
 ### Phase 1.3: Elastic constants of Cu
-TODO
+Planned: C11, C12, C44 from strain-energy curves; check the Born stability criteria.
+Output: `src/elastic.py`, table.
 
 ### Phase 1.4: DFT for Si (Quantum ESPRESSO)
-TODO
+Planned: SSSP pseudopotential; convergence of `ecutwfc` and k-points;
+equation of state; band gap.
+Output: inputs and convergence plots in `qe_si/`.
 
 ### Phase 1.5: Failure cases
-TODO
+Planned: broken-then-fixed runs: too-low cutoff, too few k-points,
+overlapping atoms, bad fit guess. Each shows the symptom, the diagnosis and the fix.
+Output: `failure_cases/`.
 
 ## Reference values
 
