@@ -3,7 +3,7 @@
 Compute basic material properties with Python tools, then check them against
 experiment. Judge each result: converged? physical? why does it differ?
 
-> Status: **work in progress** (phases 1.0 and 1.1 of 1.7 done). Results below fill in as each phase is done.
+> Status: **work in progress** (phases 1.0 to 1.2 of 1.7 done). Results below fill in as each phase is done.
 
 ## What this project does
 
@@ -22,7 +22,7 @@ materials-property-validation/
 ├── requirements.txt
 ├── src/             # scripts (cu_eos_bm.py, eos_metals.py, structures.py, elastic.py)
 ├── results/         # CSV tables and PNG plots written by the scripts
-├── structures/      # CIF files (phase 1.2)
+├── structures/      # CIF, POSCAR and QE input files (phase 1.2)
 ├── qe_si/           # Quantum ESPRESSO inputs and convergence data (phase 1.4)
 └── failure_cases/   # broken-then-fixed validation cases (phase 1.5)
 ```
@@ -43,6 +43,8 @@ Tested on: Ubuntu 24.04 (WSL2), Python 3.12.3
 cd results
 python ../src/cu_eos_bm.py     # phase 1.0
 python ../src/eos_metals.py    # phase 1.1
+cd ..
+python src/structures.py       # phase 1.2, writes into structures/
 ```
 
 ## Results
@@ -93,10 +95,42 @@ Judgement:
   for Al. **Not yet verified** against the EMT paper's published Al values
   (Jacobsen, Stoltze, Nørskov, Surf. Sci. 366, 394 (1996)).
 
-### Phase 1.2: Structures (Si, MgO)
-Planned: build Si (diamond) and MgO (rock-salt) with pymatgen; space-group
-and neighbour analysis; write solver-ready input files.
-Output: `src/structures.py`, CIF files in `structures/`.
+### Phase 1.2: Structures (Si, MgO) with pymatgen
+
+`src/structures.py` builds Si (diamond) and MgO (rock-salt) from space group +
+Wyckoff site, finds the symmetry with `SpacegroupAnalyzer` (spglib, symprec 0.01 Å),
+finds neighbours with `CrystalNN`, checks density, and writes input files.
+Each CIF is read back and compared with `StructureMatcher`.
+
+| Property | Si | MgO |
+|---|---|---|
+| Space group | Fd-3m (No. 227) | Fm-3m (No. 225) |
+| Wyckoff sites | Si 8a | Mg 4a, O 4b |
+| Atoms: conventional / primitive cell | 8 / 2 | 8 / 2 |
+| Symmetry operations (conventional cell) | 192 | 192 |
+| Coordination number | 4 (Si) | 6 (Mg-O and O-Mg) |
+| Nearest-neighbour distance (Å) | 2.3517 (= a√3/4) | 2.1050 (= a/2) |
+| Bond angle | 109.47° (tetrahedral) | 90.00° (octahedral) |
+| Density (g/cm³): this work / reference | 2.329 / 2.329 (+0.00 %) | 3.588 / 3.58 (+0.21 %) |
+| CIF round trip matches | True | True |
+
+192 symmetry operations = 48 point operations (m-3m) × 4 fcc centring translations.
+Input lattice constants are the reference values (Si 5.431 Å, MgO 4.21 Å), so this
+phase checks structure building and analysis, not a computed a0.
+
+Files in `structures/`:
+- `Si_conventional.cif`, `Si_primitive.cif`, `MgO_conventional.cif`, `MgO_primitive.cif`
+- `Si_POSCAR`, `MgO_POSCAR` (VASP format, primitive cell)
+- `Si.pwi`, `MgO.pwi` (Quantum ESPRESSO `pw.x` input, primitive cell)
+
+**The `.pwi` files are templates, not ready to run.**
+- `ecutwfc = 30` Ry and the 6×6×6 k-mesh are placeholders, not converged.
+  Phase 1.4 converges them for Si.
+- Pseudopotential file names are placeholders. The Si name is not yet checked
+  against the SSSP table. The Mg and O names are made up to fill the slot;
+  MgO is not planned to run in Quantum ESPRESSO.
+- ASE writes empty `&FCP` and `&RISM` blocks. Older `pw.x` versions may reject them.
+- The MgO density reference (3.58 g/cm³) has no cited source yet (phase 1.6).
 
 ### Phase 1.3: Elastic constants of Cu
 Planned: C11, C12, C44 from strain-energy curves; check the Born stability criteria.
