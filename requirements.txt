@@ -1,0 +1,10 @@
+# materials-property-validation
+# Tested with Python 3.12.3. Install: pip install -r requirements.txt
+# Exact versions from pip freeze in the working venv.
+numpy==2.5.4
+scipy==1.18.1
+pandas==3.0.6
+matplotlib==3.11.2
+ase==3.29.0
+pymatgen==2026.9.24
+jupyter==1.1.1

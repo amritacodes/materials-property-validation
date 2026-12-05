@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+matsci/
+*.log
+# Quantum ESPRESSO scratch (phase 1.4)
+qe_si/tmp/
+*.save/
+*.wfc*
