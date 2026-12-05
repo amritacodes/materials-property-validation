@@ -3,7 +3,7 @@
 Compute basic material properties with Python tools, then check them against
 experiment. Judge each result: converged? physical? why does it differ?
 
-> Status: **work in progress** (phases 1.0 to 1.2 of 1.7 done). Results below fill in as each phase is done.
+> Status: **work in progress** (phases 1.0 to 1.3 of 1.7 done). Results below fill in as each phase is done.
 
 ## What this project does
 
@@ -43,6 +43,7 @@ Tested on: Ubuntu 24.04 (WSL2), Python 3.12.3
 cd results
 python ../src/cu_eos_bm.py     # phase 1.0
 python ../src/eos_metals.py    # phase 1.1
+python ../src/elastic.py       # phase 1.3
 cd ..
 python src/structures.py       # phase 1.2, writes into structures/
 ```
@@ -132,9 +133,42 @@ Files in `structures/`:
 - ASE writes empty `&FCP` and `&RISM` blocks. Older `pw.x` versions may reject them.
 - The MgO density reference (3.58 g/cm³) has no cited source yet (phase 1.6).
 
-### Phase 1.3: Elastic constants of Cu
-Planned: C11, C12, C44 from strain-energy curves; check the Born stability criteria.
-Output: `src/elastic.py`, table.
+### Phase 1.3: Elastic constants of Cu (ASE + EMT)
+
+`src/elastic.py` first finds the EMT equilibrium lattice constant of the 4-atom
+cubic cell (a0 = 3.5898 Å, residual pressure 0.0000 GPa), so strain starts from
+zero stress. It then applies three strain modes (uniaxial, tetragonal, shear),
+±1 %, 11 points each.
+- Method 1: curvature of energy vs strain (cubic polynomial fit, δ² term kept).
+- Method 2: slope of stress vs strain (Hooke's law), as a cross-check.
+
+| Constant | Energy method (GPa) | Stress method (GPa) | Experiment (GPa) | Difference |
+|---|---|---|---|---|
+| C11 | 172.6 | 172.6 | 168.4 | +2.5 % |
+| C12 | 115.4 | 115.5 | 121.4 | -4.9 % |
+| C44 | 89.9 | 89.9 | 75.4 | **+19.2 %** |
+
+Full data: `results/elastic_data.csv`, `results/elastic_results.csv`.
+
+![Cu elastic energy-strain curves](results/elastic_cu.png)
+
+Checks done:
+- Born stability (cubic), all True: C11 - C12 = 57.2 GPa > 0, C11 + 2C12 = 403.4 GPa > 0,
+  C44 = 89.9 GPa > 0. Cu is mechanically stable in this model.
+- B = (C11 + 2C12)/3 = 134.5 GPa vs 134.1 GPa from the phase 1.1 EOS (+0.3 %).
+  Two different methods agree.
+- Energy and stress methods agree to 0.1 GPa.
+- Zener anisotropy A = 2C44/(C11 - C12) = 3.15 (experiment-based value 3.21).
+
+Judgement:
+- C11 and C12 are within 5 %.
+- C44 is 19 % too stiff. Not a strain-range problem: C44 = 89.9, 89.9 and 90.1 GPa
+  for ±0.5 %, ±1 % and ±2 % shear. **Guess, not verified:** this is a limit of the
+  EMT model for shear. Part of the gap is also temperature (0 K calculation vs
+  room-temperature experiment); that size is not checked.
+- **Experimental values not yet checked against the source.** The C11, C12, C44
+  values are meant to be from Overton & Gaffney, Phys. Rev. 98, 969 (1955), but
+  they have not been checked against the paper yet (phase 1.6).
 
 ### Phase 1.4: DFT for Si (Quantum ESPRESSO)
 Planned: SSSP pseudopotential; convergence of `ecutwfc` and k-points;
