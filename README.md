@@ -3,7 +3,7 @@
 Compute basic material properties with Python tools, then check them against
 experiment. Judge each result: converged? physical? why does it differ?
 
-> Status: **work in progress** (phase 1.0 of 1.7). Results below fill in as each phase is done.
+> Status: **work in progress** (phases 1.0 and 1.1 of 1.7 done). Results below fill in as each phase is done.
 
 ## What this project does
 
@@ -41,7 +41,8 @@ Tested on: Ubuntu 24.04 (WSL2), Python 3.12.3
 
 ```bash
 cd results
-python ../src/cu_eos_bm.py
+python ../src/cu_eos_bm.py     # phase 1.0
+python ../src/eos_metals.py    # phase 1.1
 ```
 
 ## Results
@@ -60,10 +61,37 @@ phase 1.1 replaces it with data generated in code).
 
 ![Cu EOS](results/cu_eos.png)
 
-### Phase 1.1: EOS for Cu, Al, Ni
-Planned: generate E-V data in code with ASE + EMT (replaces the hard-coded
-table above), fit Birch-Murnaghan, compare a0 and B0 with experiment.
-Output: `src/eos_metals.py`, table, plots.
+### Phase 1.1: EOS for Cu, Al, Ni (ASE + EMT, data made in code)
+
+`src/eos_metals.py` builds the fcc primitive cell (1 atom) with ASE, scans the
+lattice constant from -4 % to +4 % (9 points), gets energies from ASE's EMT
+calculator, and fits third-order Birch-Murnaghan with `scipy.optimize.curve_fit`.
+ASE's own `EquationOfState` fit is run as a cross-check.
+
+| Metal | a0 (Å) | a0 exp. (Å) | a0 diff. | B0 (GPa) | B0 exp. (GPa) | B0 diff. | B0' | Max fit residual (meV) |
+|---|---|---|---|---|---|---|---|---|
+| Cu | 3.590 | 3.615 | -0.7 % | 134.1 | ~140 | -4 % | 4.13 | 0.029 |
+| Al | 3.994 | 4.05 | -1.4 % | 38.7 | ~76 | **-49 %** | 2.22 | 0.096 |
+| Ni | 3.487 | 3.52 | -0.9 % | 173.7 | ~186 | -7 % | 3.65 | 0.143 |
+
+Full table: `results/eos_results.csv`. Raw E-V points: `results/eos_data.csv`.
+
+![EOS for Cu, Al, Ni](results/eos_metals.png)
+
+Checks done:
+- Cu matches phase 1.0 (a0 3.590 Å, B0 134 GPa), so the hard-coded table was right.
+- ASE's built-in fit gives the same B0 as ours for all three metals.
+- Fit residuals are under 0.2 meV.
+
+Judgement:
+- a0 is 0.7 to 1.4 % small for all three. Expected: the calculation is at 0 K,
+  experiment is at room temperature (thermal expansion), and EMT is an empirical model.
+- Cu and Ni B0 are within 4 to 7 %.
+- Al B0 is half of experiment. Not a fit-range problem: B0 stays near 39 GPa for
+  scan ranges of ±1 %, ±2 % and ±4 %. Not the neighbour cutoff: ASE's
+  `asap_cutoff=True` option gives 39.2 GPa. Likely cause is the EMT model itself
+  for Al. **Not yet verified** against the EMT paper's published Al values
+  (Jacobsen, Stoltze, Nørskov, Surf. Sci. 366, 394 (1996)).
 
 ### Phase 1.2: Structures (Si, MgO)
 Planned: build Si (diamond) and MgO (rock-salt) with pymatgen; space-group
