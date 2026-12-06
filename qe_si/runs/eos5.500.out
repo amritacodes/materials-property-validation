@@ -1,0 +1,506 @@
+
+     Program PWSCF v.7.6 starts on  6Dec2026 at  0:30:35 
+
+     This program is part of the open-source Quantum ESPRESSO suite
+     for quantum simulation of materials; please cite
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 29 465901 (2017);
+         "P. Giannozzi et al., J. Chem. Phys. 152 154105 (2020);
+          URL http://www.quantum-espresso.org", 
+     in publications or presentations arising from this work. More details at
+     http://www.quantum-espresso.org/quote
+
+     Parallel version (MPI), running on     1 processors
+
+     MPI processes distributed on     1 nodes
+     2978 MiB available memory on the printing compute node when the environment starts
+
+     Waiting for input...
+     Reading input from standard input
+
+     Current dimensions of program PWSCF are:
+     Max number of different atomic species (ntypx) = 10
+     Max number of k-points (npk) =  40000
+     Max angular momentum in pseudopotentials (lmaxx) =  4
+
+     Subspace diagonalization in iterative solution of the eigenvalue problem:
+     a serial algorithm will be used
+
+
+     G-vector sticks info
+     --------------------
+     sticks:   dense  smooth     PW     G-vecs:    dense   smooth      PW
+     Sum        1189     595    187                27221     9577    1687
+
+     Using Slab Decomposition
+
+
+
+     bravais-lattice index     =            2
+     lattice parameter (alat)  =      10.3935  a.u.
+     unit-cell volume          =     280.6889 (a.u.)^3
+     number of atoms/cell      =            2
+     number of atomic types    =            1
+     number of electrons       =         8.00
+     number of Kohn-Sham states=            4
+     kinetic-energy cutoff     =      40.0000  Ry
+     charge density cutoff     =     320.0000  Ry
+     scf convergence threshold =      1.0E-10
+     mixing beta               =       0.7000
+     number of iterations used =            8  plain     mixing
+     Exchange-correlation= PBE
+                           (   1   4   3   4   0   0   0)
+
+     celldm(1)=  10.393498  celldm(2)=   0.000000  celldm(3)=   0.000000
+     celldm(4)=   0.000000  celldm(5)=   0.000000  celldm(6)=   0.000000
+
+     crystal axes: (cart. coord. in units of alat)
+               a(1) = (  -0.500000   0.000000   0.500000 )  
+               a(2) = (   0.000000   0.500000   0.500000 )  
+               a(3) = (  -0.500000   0.500000   0.000000 )  
+
+     reciprocal axes: (cart. coord. in units 2 pi/alat)
+               b(1) = ( -1.000000 -1.000000  1.000000 )  
+               b(2) = (  1.000000  1.000000  1.000000 )  
+               b(3) = ( -1.000000  1.000000 -1.000000 )  
+
+
+     PseudoPot. # 1 for Si read from file:
+     ./pseudo/Si.pbe-n-rrkjus_psl.1.0.0.UPF
+     MD5 check sum: fa25574f73a70a4139f2adfbefec430c
+     Pseudo is Ultrasoft + core correction, Zval =  4.0
+     Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.3
+     Using radial grid of 1141 points,  6 beta functions with: 
+                l(1) =   0
+                l(2) =   0
+                l(3) =   1
+                l(4) =   1
+                l(5) =   2
+                l(6) =   2
+     Q(r) pseudized with 0 coefficients 
+
+
+     atomic species   valence    mass     pseudopotential
+     Si                4.00    28.08550     Si( 1.00)
+
+     48 Sym. Ops., with inversion, found (24 have fractional translation)
+
+
+
+   Cartesian axes
+
+     site n.     atom                  positions (alat units)
+         1        Si     tau(   1) = (   0.0000000   0.0000000   0.0000000  )
+         2        Si     tau(   2) = (  -0.2500000   0.2500000   0.2500000  )
+
+     number of k points=    47
+                       cart. coord. in units 2pi/alat
+        k(    1) = (   0.0000000   0.0000000   0.0000000), wk =   0.0020000
+        k(    2) = (  -0.1000000   0.1000000  -0.1000000), wk =   0.0160000
+        k(    3) = (  -0.2000000   0.2000000  -0.2000000), wk =   0.0160000
+        k(    4) = (  -0.3000000   0.3000000  -0.3000000), wk =   0.0160000
+        k(    5) = (  -0.4000000   0.4000000  -0.4000000), wk =   0.0160000
+        k(    6) = (   0.5000000  -0.5000000   0.5000000), wk =   0.0080000
+        k(    7) = (   0.0000000   0.2000000   0.0000000), wk =   0.0120000
+        k(    8) = (  -0.1000000   0.3000000  -0.1000000), wk =   0.0480000
+        k(    9) = (  -0.2000000   0.4000000  -0.2000000), wk =   0.0480000
+        k(   10) = (  -0.3000000   0.5000000  -0.3000000), wk =   0.0480000
+        k(   11) = (   0.6000000  -0.4000000   0.6000000), wk =   0.0480000
+        k(   12) = (   0.5000000  -0.3000000   0.5000000), wk =   0.0480000
+        k(   13) = (   0.4000000  -0.2000000   0.4000000), wk =   0.0480000
+        k(   14) = (   0.3000000  -0.1000000   0.3000000), wk =   0.0480000
+        k(   15) = (   0.2000000   0.0000000   0.2000000), wk =   0.0240000
+        k(   16) = (   0.0000000   0.4000000   0.0000000), wk =   0.0120000
+        k(   17) = (  -0.1000000   0.5000000  -0.1000000), wk =   0.0480000
+        k(   18) = (  -0.2000000   0.6000000  -0.2000000), wk =   0.0480000
+        k(   19) = (   0.7000000  -0.3000000   0.7000000), wk =   0.0480000
+        k(   20) = (   0.6000000  -0.2000000   0.6000000), wk =   0.0480000
+        k(   21) = (   0.5000000  -0.1000000   0.5000000), wk =   0.0480000
+        k(   22) = (   0.4000000   0.0000000   0.4000000), wk =   0.0240000
+        k(   23) = (   0.0000000   0.6000000   0.0000000), wk =   0.0120000
+        k(   24) = (  -0.1000000   0.7000000  -0.1000000), wk =   0.0480000
+        k(   25) = (   0.8000000  -0.2000000   0.8000000), wk =   0.0480000
+        k(   26) = (   0.7000000  -0.1000000   0.7000000), wk =   0.0480000
+        k(   27) = (   0.6000000   0.0000000   0.6000000), wk =   0.0240000
+        k(   28) = (   0.0000000   0.8000000   0.0000000), wk =   0.0120000
+        k(   29) = (   0.9000000  -0.1000000   0.9000000), wk =   0.0480000
+        k(   30) = (   0.8000000   0.0000000   0.8000000), wk =   0.0240000
+        k(   31) = (   0.0000000  -1.0000000   0.0000000), wk =   0.0060000
+        k(   32) = (  -0.2000000   0.4000000   0.0000000), wk =   0.0480000
+        k(   33) = (  -0.3000000   0.5000000  -0.1000000), wk =   0.0960000
+        k(   34) = (   0.6000000  -0.4000000   0.8000000), wk =   0.0960000
+        k(   35) = (   0.5000000  -0.3000000   0.7000000), wk =   0.0480000
+        k(   36) = (  -0.2000000   0.6000000   0.0000000), wk =   0.0480000
+        k(   37) = (   0.7000000  -0.3000000   0.9000000), wk =   0.0960000
+        k(   38) = (   0.6000000  -0.2000000   0.8000000), wk =   0.0960000
+        k(   39) = (   0.5000000  -0.1000000   0.7000000), wk =   0.0960000
+        k(   40) = (   0.4000000   0.0000000   0.6000000), wk =   0.0480000
+        k(   41) = (   0.8000000  -0.2000000   1.0000000), wk =   0.0480000
+        k(   42) = (   0.7000000  -0.1000000   0.9000000), wk =   0.0960000
+        k(   43) = (   0.6000000   0.0000000   0.8000000), wk =   0.0480000
+        k(   44) = (  -0.2000000  -1.0000000   0.0000000), wk =   0.0240000
+        k(   45) = (   0.6000000  -0.2000000   1.0000000), wk =   0.0480000
+        k(   46) = (   0.5000000  -0.1000000   0.9000000), wk =   0.0480000
+        k(   47) = (  -0.4000000  -1.0000000   0.0000000), wk =   0.0240000
+
+     Dense  grid:    27221 G-vectors     FFT dimensions: (  48,  48,  48)
+
+     Smooth grid:     9577 G-vectors     FFT dimensions: (  32,  32,  32)
+
+     Estimated max dynamical RAM per process >     102.47 MB
+
+     Initial potential from superposition of free atoms
+
+     starting charge       7.9989, renormalised to       8.0000
+     Starting wfcs are    8 randomized atomic wfcs
+
+     total cpu time spent up to now is        2.5 secs
+
+     Self-consistent Calculation
+
+     iteration #  1     ecut=    40.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-02,  avg # of iterations =  2.0
+
+     Threshold (ethr) on eigenvalues was too large:
+     Diagonalizing with lowered threshold
+
+     Davidson diagonalization with overlap
+     ethr =  5.83E-04,  avg # of iterations =  1.6
+
+     total cpu time spent up to now is        4.4 secs
+
+     total energy              =     -22.83745788 Ry
+     estimated scf accuracy    <       0.05053163 Ry
+
+     iteration #  2     ecut=    40.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  6.32E-04,  avg # of iterations =  1.0
+
+     total cpu time spent up to now is        5.4 secs
+
+     total energy              =     -22.83905755 Ry
+     estimated scf accuracy    <       0.00280213 Ry
+
+     iteration #  3     ecut=    40.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  3.50E-05,  avg # of iterations =  2.7
+
+     total cpu time spent up to now is        6.5 secs
+
+     total energy              =     -22.83976281 Ry
+     estimated scf accuracy    <       0.00009473 Ry
+
+     iteration #  4     ecut=    40.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.18E-06,  avg # of iterations =  4.0
+
+     total cpu time spent up to now is        7.9 secs
+
+     total energy              =     -22.83983448 Ry
+     estimated scf accuracy    <       0.00001109 Ry
+
+     iteration #  5     ecut=    40.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.39E-07,  avg # of iterations =  3.7
+
+     total cpu time spent up to now is        8.8 secs
+
+     total energy              =     -22.83983935 Ry
+     estimated scf accuracy    <       0.00000026 Ry
+
+     iteration #  6     ecut=    40.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  3.28E-09,  avg # of iterations =  5.2
+
+     total cpu time spent up to now is        9.9 secs
+
+     total energy              =     -22.83983965 Ry
+     estimated scf accuracy    <       0.00000015 Ry
+
+     iteration #  7     ecut=    40.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.87E-09,  avg # of iterations =  2.1
+
+     total cpu time spent up to now is       10.7 secs
+
+     total energy              =     -22.83983967 Ry
+     estimated scf accuracy    <          3.5E-09 Ry
+
+     iteration #  8     ecut=    40.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  4.33E-11,  avg # of iterations =  5.2
+
+     total cpu time spent up to now is       11.6 secs
+
+     total energy              =     -22.83983967 Ry
+     estimated scf accuracy    <          4.2E-10 Ry
+
+     iteration #  9     ecut=    40.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  5.27E-12,  avg # of iterations =  2.6
+
+     total cpu time spent up to now is       12.4 secs
+
+     total energy              =     -22.83983967 Ry
+     estimated scf accuracy    <          4.8E-10 Ry
+
+     iteration # 10     ecut=    40.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  5.27E-12,  avg # of iterations =  1.0
+
+     total cpu time spent up to now is       13.1 secs
+
+     End of self-consistent calculation
+
+          k = 0.0000 0.0000 0.0000 (  1243 PWs)   bands (ev):
+
+    -5.8928   5.8112   5.8112   5.8112
+
+          k =-0.1000 0.1000-0.1000 (  1218 PWs)   bands (ev):
+
+    -5.7661   4.6672   5.6204   5.6204
+
+          k =-0.2000 0.2000-0.2000 (  1215 PWs)   bands (ev):
+
+    -5.3926   2.8439   5.2512   5.2512
+
+          k =-0.3000 0.3000-0.3000 (  1206 PWs)   bands (ev):
+
+    -4.7991   1.1079   4.9241   4.9241
+
+          k =-0.4000 0.4000-0.4000 (  1188 PWs)   bands (ev):
+
+    -4.0833  -0.3183   4.7158   4.7158
+
+          k = 0.5000-0.5000 0.5000 (  1194 PWs)   bands (ev):
+
+    -3.6567  -0.9849   4.6454   4.6454
+
+          k = 0.0000 0.2000 0.0000 (  1219 PWs)   bands (ev):
+
+    -5.7236   4.8368   5.2600   5.2600
+
+          k =-0.1000 0.3000-0.1000 (  1209 PWs)   bands (ev):
+
+    -5.4311   3.3707   4.8394   4.9870
+
+          k =-0.2000 0.4000-0.2000 (  1208 PWs)   bands (ev):
+
+    -4.9063   1.6635   4.5282   4.5627
+
+          k =-0.3000 0.5000-0.3000 (  1200 PWs)   bands (ev):
+
+    -4.2105   0.1426   4.1623   4.3822
+
+          k = 0.6000-0.4000 0.6000 (  1193 PWs)   bands (ev):
+
+    -3.6018  -0.8511   3.8822   4.4110
+
+          k = 0.5000-0.3000 0.5000 (  1196 PWs)   bands (ev):
+
+    -3.7596  -0.6141   3.7618   4.6021
+
+          k = 0.4000-0.2000 0.4000 (  1199 PWs)   bands (ev):
+
+    -4.4556   0.6193   3.8262   4.9250
+
+          k = 0.3000-0.1000 0.3000 (  1212 PWs)   bands (ev):
+
+    -5.1065   2.2149   4.1020   5.3181
+
+          k = 0.2000 0.0000 0.2000 (  1205 PWs)   bands (ev):
+
+    -5.5567   3.7811   4.7007   5.6360
+
+          k = 0.0000 0.4000 0.0000 (  1199 PWs)   bands (ev):
+
+    -5.2200   3.1606   4.3802   4.3802
+
+          k =-0.1000 0.5000-0.1000 (  1208 PWs)   bands (ev):
+
+    -4.7699   1.9573   3.8812   4.0420
+
+          k =-0.2000 0.6000-0.2000 (  1202 PWs)   bands (ev):
+
+    -4.1193   0.5755   3.2675   3.8854
+
+          k = 0.7000-0.3000 0.7000 (  1194 PWs)   bands (ev):
+
+    -3.4207  -0.5584   2.7726   3.9257
+
+          k = 0.6000-0.2000 0.6000 (  1184 PWs)   bands (ev):
+
+    -3.2771  -0.7552   2.4872   4.1541
+
+          k = 0.5000-0.1000 0.5000 (  1193 PWs)   bands (ev):
+
+    -3.8997   0.1866   2.4776   4.5363
+
+          k = 0.4000 0.0000 0.4000 (  1207 PWs)   bands (ev):
+
+    -4.5900   1.3801   2.9266   4.9889
+
+          k = 0.0000 0.6000 0.0000 (  1214 PWs)   bands (ev):
+
+    -4.3944   1.4086   3.6618   3.6618
+
+          k =-0.1000 0.7000-0.1000 (  1208 PWs)   bands (ev):
+
+    -3.8027   0.4337   3.0623   3.4625
+
+          k = 0.8000-0.2000 0.8000 (  1199 PWs)   bands (ev):
+
+    -3.0822  -0.5356   2.2678   3.4676
+
+          k = 0.7000-0.1000 0.7000 (  1192 PWs)   bands (ev):
+
+    -2.6868  -0.9865   1.7374   3.6749
+
+          k = 0.6000 0.0000 0.6000 (  1197 PWs)   bands (ev):
+
+    -3.2020  -0.4183   1.7142   4.0566
+
+          k = 0.0000 0.8000 0.0000 (  1202 PWs)   bands (ev):
+
+    -3.2702  -0.3012   3.2105   3.2105
+
+          k = 0.9000-0.1000 0.9000 (  1198 PWs)   bands (ev):
+
+    -2.5673  -1.1157   2.6552   3.1629
+
+          k = 0.8000 0.0000 0.8000 (  1190 PWs)   bands (ev):
+
+    -2.1186  -1.5172   1.9121   3.3242
+
+          k = 0.0000-1.0000 0.0000 (  1186 PWs)   bands (ev):
+
+    -1.8863  -1.8863   3.0575   3.0575
+
+          k =-0.2000 0.4000 0.0000 (  1204 PWs)   bands (ev):
+
+    -5.0606   2.4520   3.8125   4.8656
+
+          k =-0.3000 0.5000-0.1000 (  1195 PWs)   bands (ev):
+
+    -4.4708   1.0905   3.2322   4.5069
+
+          k = 0.6000-0.4000 0.8000 (  1203 PWs)   bands (ev):
+
+    -3.7546  -0.2185   2.9960   4.1732
+
+          k = 0.5000-0.3000 0.7000 (  1194 PWs)   bands (ev):
+
+    -3.3201  -0.8638   2.9335   4.0423
+
+          k =-0.2000 0.6000 0.0000 (  1204 PWs)   bands (ev):
+
+    -4.2507   1.0707   3.1099   3.8012
+
+          k = 0.7000-0.3000 0.9000 (  1206 PWs)   bands (ev):
+
+    -3.5577   0.0075   2.5091   3.4893
+
+          k = 0.6000-0.2000 0.8000 (  1194 PWs)   bands (ev):
+
+    -2.9387  -0.8144   2.1118   3.4361
+
+          k = 0.5000-0.1000 0.7000 (  1188 PWs)   bands (ev):
+
+    -3.1309  -0.5673   1.9719   3.6651
+
+          k = 0.4000 0.0000 0.6000 (  1195 PWs)   bands (ev):
+
+    -3.8351   0.3453   2.2681   4.0858
+
+          k = 0.8000-0.2000 1.0000 (  1195 PWs)   bands (ev):
+
+    -3.1580  -0.3861   2.7135   3.0304
+
+          k = 0.7000-0.1000 0.9000 (  1191 PWs)   bands (ev):
+
+    -2.4503  -1.1356   2.0476   2.9426
+
+          k = 0.6000 0.0000 0.8000 (  1189 PWs)   bands (ev):
+
+    -2.4623  -1.1039   1.6510   3.2013
+
+          k =-0.2000-1.0000 0.0000 (  1194 PWs)   bands (ev):
+
+    -1.8382  -1.8382   2.6739   2.6739
+
+          k = 0.6000-0.2000 1.0000 (  1197 PWs)   bands (ev):
+
+    -2.8539  -0.6733   1.9887   2.9401
+
+          k = 0.5000-0.1000 0.9000 (  1194 PWs)   bands (ev):
+
+    -2.3657  -1.1648   1.8391   2.7001
+
+          k =-0.4000-1.0000 0.0000 (  1202 PWs)   bands (ev):
+
+    -1.7542  -1.7542   2.1903   2.1903
+
+     highest occupied level (ev):     5.8112
+
+!    total energy              =     -22.83983967 Ry
+     estimated scf accuracy    <          5.5E-11 Ry
+
+     The total energy is the sum of the following terms:
+     one-electron contribution =       4.87390843 Ry
+     hartree contribution      =       1.13444183 Ry
+     xc contribution           =     -12.26305782 Ry
+     ewald contribution        =     -16.58513211 Ry
+
+     convergence has been achieved in  10 iterations
+
+     Writing all to output data dir ./tmp/si.save/ :
+     XML data file, charge density, pseudopotentials, collected wavefunctions
+
+     init_run     :      2.20s CPU      2.34s WALL (       1 calls)
+     electrons    :      9.10s CPU     10.56s WALL (       1 calls)
+
+     Called by init_run:
+     wfcinit      :      0.52s CPU      0.54s WALL (       1 calls)
+     potinit      :      0.30s CPU      0.31s WALL (       1 calls)
+     hinit0       :      1.26s CPU      1.30s WALL (       1 calls)
+
+     Called by electrons:
+     c_bands      :      5.27s CPU      5.53s WALL (      11 calls)
+     sum_band     :      2.26s CPU      2.86s WALL (      11 calls)
+     v_of_rho     :      0.64s CPU      0.77s WALL (      11 calls)
+     newd         :      0.98s CPU      1.51s WALL (      11 calls)
+     mix_rho      :      0.06s CPU      0.06s WALL (      11 calls)
+
+     Called by c_bands:
+     init_us_2    :      0.51s CPU      0.53s WALL (    1081 calls)
+     cegterg      :      4.23s CPU      4.43s WALL (     517 calls)
+
+     Called by *egterg:
+     cdiaghg      :      0.11s CPU      0.12s WALL (    1933 calls)
+     h_psi        :      4.06s CPU      4.24s WALL (    2027 calls)
+     s_psi        :      0.17s CPU      0.18s WALL (    2027 calls)
+     g_psi        :      0.03s CPU      0.03s WALL (    1463 calls)
+
+     Called by h_psi:
+     h_psi:calbec :      0.23s CPU      0.24s WALL (    2027 calls)
+     vloc_psi     :      3.59s CPU      3.76s WALL (    2027 calls)
+     add_vuspsi   :      0.20s CPU      0.21s WALL (    2027 calls)
+
+     General routines
+     calbec       :      0.28s CPU      0.29s WALL (    2544 calls)
+     fft          :      0.69s CPU      0.73s WALL (     142 calls)
+     ffts         :      0.19s CPU      0.19s WALL (      22 calls)
+     fftw         :      3.40s CPU      3.56s WALL (   15476 calls)
+     interpolate  :      0.21s CPU      0.22s WALL (      11 calls)
+
+     Parallel routines
+
+     PWSCF        :     11.46s CPU     13.07s WALL
+
+
+   This run was terminated on:   0:30:48   6Dec2026            
+
+=------------------------------------------------------------------------------=
+   JOB DONE.
+=------------------------------------------------------------------------------=

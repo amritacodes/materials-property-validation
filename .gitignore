@@ -8,3 +8,5 @@ matsci/
 qe_si/tmp/
 *.save/
 *.wfc*
+# Pseudopotential files: download, do not store (see README phase 1.4)
+qe_si/pseudo/*.UPF

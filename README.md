@@ -3,7 +3,7 @@
 Compute basic material properties with Python tools, then check them against
 experiment. Judge each result: converged? physical? why does it differ?
 
-> Status: **work in progress** (phases 1.0 to 1.3 of 1.7 done). Results below fill in as each phase is done.
+> Status: **work in progress** (phases 1.0 to 1.4 of 1.7 done). Results below fill in as each phase is done.
 
 ## What this project does
 
@@ -170,10 +170,60 @@ Judgement:
   values are meant to be from Overton & Gaffney, Phys. Rev. 98, 969 (1955), but
   they have not been checked against the paper yet (phase 1.6).
 
-### Phase 1.4: DFT for Si (Quantum ESPRESSO)
-Planned: SSSP pseudopotential; convergence of `ecutwfc` and k-points;
-equation of state; band gap.
-Output: inputs and convergence plots in `qe_si/`.
+### Phase 1.4: DFT for Si (Quantum ESPRESSO 7.6, PBE)
+
+`qe_si/si_dft.py` writes the `pw.x` inputs, runs Quantum ESPRESSO, and reads the results.
+- Code: Quantum ESPRESSO 7.6 `pw.x`, built from source (the Ubuntu 24.04 package,
+  QE 6.7, crashed with `buffer overflow detected` while reading the pseudopotential).
+- Functional: PBE. Pseudopotential: `Si.pbe-n-rrkjus_psl.1.0.0.UPF` (pslibrary 1.0.0,
+  ultrasoft), from the QE pseudopotential site. `ecutrho = 8 × ecutwfc`.
+- Convergence rule: total energy within 1 meV/atom of the most accurate setting tried.
+
+Steps:
+1. Cutoff test: ecutwfc 20 to 60 Ry at k = 6×6×6 → **40 Ry**.
+2. k-point test: n×n×n, n = 2 to 12, at 40 Ry → **10×10×10**.
+3. Equation of state: 7 lattice constants, 5.30 to 5.60 Å, Birch-Murnaghan fit.
+4. Bands along L-Γ-X (71 k-points, 8 bands) at the PBE a0 → band gap.
+
+| Property | PBE (this work) | Experiment | Difference |
+|---|---|---|---|
+| a0 (Å) | 5.470 | 5.431 | +0.7 % |
+| B0 (GPa) | 88.7 | ~98 | -10 % |
+| B0' | 4.28 | - | - |
+| Band gap (eV), indirect | 0.61 | 1.12 | -46 % |
+| Direct gap at Γ (eV) | 2.55 | - | - |
+| Max EOS fit residual | 0.02 meV | - | - |
+
+Data: `qe_si/si_convergence.csv`, `qe_si/si_eos.csv`, `qe_si/si_results.csv`.
+Every `pw.x` input and output: `qe_si/runs/`.
+
+![Si DFT: convergence and bands](qe_si/si_dft.png)
+
+Judgement:
+- Converged: the energy error falls below 1 meV/atom at 40 Ry and at 10×10×10.
+- a0 too large and B0 too small: the usual PBE behaviour (under-binding).
+- Band gap 0.61 eV vs 1.12 eV: the known band-gap underestimate of LDA/GGA
+  functionals such as PBE, not a convergence error.
+- The gap is indirect: valence-band top at Γ, conduction-band bottom at 85 % of the
+  way from Γ to X (k-point 34 of 40), as expected for Si.
+
+Limits:
+- Convergence was checked on total energy only, not on pressure or on the band gap.
+- The cutoff test was done at k = 6×6×6, before the k-mesh was converged.
+- Not verified: whether this `.UPF` file is the SSSP "efficiency" choice for Si.
+- Experiment values (a0, B0, gap) have no cited source yet (phase 1.6).
+- 0 K calculation, no zero-point motion; experiment at room temperature.
+
+The `.UPF` file is not stored in this repo. Get it with:
+```bash
+mkdir -p qe_si/pseudo && cd qe_si/pseudo
+wget https://pseudopotentials.quantum-espresso.org/upf_files/Si.pbe-n-rrkjus_psl.1.0.0.UPF
+```
+Then run (about 3 minutes on 4 cores; needs `pw.x` on PATH):
+```bash
+cd qe_si
+python si_dft.py
+```
 
 ### Phase 1.5: Failure cases
 Planned: broken-then-fixed runs: too-low cutoff, too few k-points,
